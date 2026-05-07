@@ -7,73 +7,222 @@
 <link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--pink:#FF6B9D;--mint:#4ECDC4;--yellow:#FFE66D;--purple:#C77DFF;--bg:#FFF5F9;--card:#fff;--text:#3D2B4E;--text-light:#9B89A8;--shadow:0 8px 32px rgba(199,125,255,.13);--danger:#d94b6c}
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:Heebo,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;background-image:radial-gradient(circle at 10% 20%,rgba(255,107,157,.08) 0%,transparent 40%),radial-gradient(circle at 90% 80%,rgba(78,205,196,.08) 0%,transparent 40%),radial-gradient(circle at 50% 50%,rgba(199,125,255,.05) 0%,transparent 60%)}
-.header{background:linear-gradient(135deg,#FF6B9D,#C77DFF);color:white;padding:20px 20px 58px;position:relative;overflow:hidden}.header:before{content:"";position:absolute;bottom:-30px;left:0;right:0;height:60px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}.header-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.app-name{font-family:'Varela Round',sans-serif;font-size:24px}.mode-pill{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);padding:7px 11px;border-radius:999px;font-size:12px;font-weight:800}.total-big{text-align:center}.total-label{font-size:13px;opacity:.85}.total-amount{font-size:50px;font-weight:900;letter-spacing:-2px;text-shadow:0 2px 12px rgba(0,0,0,.15)}.total-sub{font-size:13px;opacity:.78}.main{padding:0 16px 100px;max-width:540px;margin:0 auto}.tabs{display:flex;background:white;border-radius:16px;padding:4px;margin:-20px 0 16px;box-shadow:var(--shadow);position:relative;z-index:10}.tab-btn{flex:1;padding:10px 4px;border:none;background:transparent;border-radius:12px;font-family:Heebo,sans-serif;font-size:13px;font-weight:800;cursor:pointer;color:var(--text-light)}.tab-btn.active{background:linear-gradient(135deg,#FF6B9D,#C77DFF);color:white;box-shadow:0 4px 12px rgba(255,107,157,.35)}.screen{display:none}.screen.active{display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Heebo,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;background-image:radial-gradient(circle at 10% 20%,rgba(255,107,157,.08) 0%,transparent 40%),radial-gradient(circle at 90% 80%,rgba(78,205,196,.08) 0%,transparent 40%)}
+.header{background:linear-gradient(135deg,#FF6B9D,#C77DFF);color:white;padding:20px 20px 58px;position:relative;overflow:hidden}
+.header:before{content:"";position:absolute;bottom:-30px;left:0;right:0;height:60px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
+.header-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.app-name{font-family:'Varela Round',sans-serif;font-size:24px}.mode-pill{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);padding:7px 11px;border-radius:999px;font-size:12px;font-weight:800}.total-big{text-align:center}.total-label{font-size:13px;opacity:.85}.total-amount{font-size:50px;font-weight:900;letter-spacing:-2px;text-shadow:0 2px 12px rgba(0,0,0,.15)}.total-sub{font-size:13px;opacity:.78}
+.main{padding:0 16px 100px;max-width:540px;margin:0 auto}.tabs{display:flex;background:white;border-radius:16px;padding:4px;margin:-20px 0 16px;box-shadow:var(--shadow);position:relative;z-index:10}.tab-btn{flex:1;padding:10px 4px;border:none;background:transparent;border-radius:12px;font-family:Heebo,sans-serif;font-size:13px;font-weight:800;cursor:pointer;color:var(--text-light)}.tab-btn.active{background:linear-gradient(135deg,#FF6B9D,#C77DFF);color:white;box-shadow:0 4px 12px rgba(255,107,157,.35)}.screen{display:none}.screen.active{display:block}
 .card{background:white;border-radius:24px;padding:18px;margin-bottom:16px;box-shadow:var(--shadow)}.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}.stat-card{background:white;border-radius:20px;padding:16px;box-shadow:var(--shadow);position:relative;overflow:hidden}.stat-card:before{content:"";position:absolute;top:-22px;right:-22px;width:82px;height:82px;border-radius:50%;opacity:.1}.stat-card.pink:before{background:var(--pink)}.stat-card.mint:before{background:var(--mint)}.stat-card.yellow:before{background:#FFB800}.stat-card.purple:before{background:var(--purple)}.stat-icon{font-size:22px;margin-bottom:8px}.stat-label{font-size:11px;color:var(--text-light);font-weight:700}.stat-value{font-size:23px;font-weight:900}.pink .stat-value{color:var(--pink)}.mint .stat-value{color:var(--mint)}.yellow .stat-value{color:#E6A800}.purple .stat-value{color:var(--purple)}
 .section-title{font-size:15px;font-weight:900;margin:20px 0 12px;display:flex;align-items:center;gap:6px}.goal-list{display:flex;flex-direction:column;gap:12px}.goal-card{background:linear-gradient(135deg,#FFF5F9,#F5E6FF);border:2px solid rgba(199,125,255,.2);border-radius:22px;padding:16px;box-shadow:var(--shadow)}.goal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.goal-name{font-size:18px;font-weight:900}.goal-emoji{font-size:34px}.goal-small{font-size:12px;color:var(--text-light);font-weight:700}.goal-amounts{display:flex;justify-content:space-between;font-size:13px;margin:10px 0 8px;color:var(--text-light)}.goal-amounts strong{color:var(--text)}.progress-track{background:rgba(199,125,255,.15);border-radius:999px;height:13px;overflow:hidden}.progress-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#FF6B9D,#C77DFF);transition:width .7s cubic-bezier(.34,1.56,.64,1)}.progress-pct{text-align:center;margin-top:7px;font-size:12px;font-weight:900;color:var(--purple)}.goal-actions{display:flex;gap:8px;margin-top:10px}.small-btn{border:2px solid #F0E6FA;background:white;color:var(--purple);border-radius:12px;padding:8px 10px;font-family:Heebo,sans-serif;font-size:12px;font-weight:900;cursor:pointer}.danger-small{color:var(--danger)}
 .form-group{margin-bottom:14px}.form-label{font-size:12px;font-weight:900;color:var(--text-light);margin-bottom:6px;display:block}.form-input,.form-textarea,.form-select{width:100%;padding:12px 14px;border:2px solid #F0E6FA;border-radius:14px;font-family:Heebo,sans-serif;font-size:15px;color:var(--text);background:#FDFAFF;outline:none;direction:rtl}.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,107,157,.12);background:white}.form-textarea{resize:none;height:72px}.amount-wrap{position:relative}.amount-wrap .form-input{padding-left:36px;font-size:20px;font-weight:900}.amount-symbol{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:18px;font-weight:900;color:var(--pink)}.submit-btn{width:100%;padding:15px;border:none;border-radius:16px;background:linear-gradient(135deg,#FF6B9D,#C77DFF);color:white;font-family:Heebo,sans-serif;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 6px 20px rgba(255,107,157,.35)}.secondary-btn{background:#F7F3FF;color:var(--purple);box-shadow:none;margin-top:8px}.danger-btn{background:#fff;color:var(--danger);border:2px solid rgba(217,75,108,.25);box-shadow:none;margin-top:8px}.type-toggle,.inline-row{display:flex;gap:8px}.type-btn{flex:1;padding:10px;border-radius:14px;border:2px solid transparent;background:#F7F3FF;color:var(--text-light);font-family:Heebo,sans-serif;font-weight:900;cursor:pointer}.type-btn.saving.active{background:rgba(78,205,196,.15);border-color:var(--mint);color:var(--mint)}.type-btn.invest.active{background:rgba(199,125,255,.15);border-color:var(--purple);color:var(--purple)}.sources-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.source-btn{padding:10px 8px;border-radius:12px;border:2px solid #F0E6FA;background:#FDFAFF;font-family:Heebo,sans-serif;font-size:12px;font-weight:800;cursor:pointer;color:var(--text-light)}.source-btn.active{border-color:var(--pink);background:rgba(255,107,157,.08);color:var(--pink)}
-.tx-list{display:flex;flex-direction:column;gap:10px}.tx-item{background:white;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}.tx-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}.tx-icon.saving{background:rgba(78,205,196,.15)}.tx-icon.invest{background:rgba(199,125,255,.15)}.tx-icon.bonus{background:rgba(255,230,109,.35)}.tx-details{flex:1;min-width:0}.tx-source{font-size:14px;font-weight:900}.tx-meta,.tx-note{font-size:11px;color:var(--text-light);margin-top:2px}.tx-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}.tx-amount{font-size:18px;font-weight:900}.saving-color{color:var(--mint)}.invest-color{color:var(--purple)}.bonus-color{color:#E6A800}.delete-btn{background:none;border:none;font-size:16px;cursor:pointer;padding:4px;opacity:.45}.delete-btn:hover{opacity:1}.empty-state{text-align:center;padding:36px 20px;color:var(--text-light)}.empty-state .icon{font-size:48px;margin-bottom:12px}.achievement-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.achievement{border:2px solid #F0E6FA;background:#FDFAFF;border-radius:16px;padding:12px;text-align:center}.achievement .a-icon{font-size:28px;filter:grayscale(1);opacity:.45}.achievement.done{border-color:rgba(255,107,157,.35);background:rgba(255,107,157,.06)}.achievement.done .a-icon{filter:none;opacity:1}.achievement .a-title{font-size:12px;font-weight:900}.achievement .a-sub{font-size:10px;color:var(--text-light)}
-.admin-only.locked{display:none!important}.viewer-note{background:#fff;border:2px dashed rgba(199,125,255,.35);border-radius:18px;padding:13px 14px;font-size:13px;color:var(--text-light);font-weight:800;margin-bottom:16px}.admin-bar{display:flex;gap:8px;align-items:center}.admin-bar input{flex:1}.modal-overlay{display:none;position:fixed;inset:0;background:rgba(61,43,78,.5);backdrop-filter:blur(6px);z-index:100;align-items:flex-end;justify-content:center}.modal-overlay.open{display:flex}.modal{background:white;border-radius:28px 28px 0 0;padding:24px 20px 40px;width:100%;max-width:540px}.modal-handle{width:36px;height:4px;background:#E5D9F2;border-radius:99px;margin:0 auto 20px}.modal-close{float:left;background:none;border:none;font-size:22px;cursor:pointer;color:var(--text-light)}.modal-title{font-size:18px;font-weight:900;margin-bottom:16px}.emoji-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}.emoji-btn{aspect-ratio:1;border-radius:12px;border:2px solid transparent;background:#F7F3FF;font-size:22px;cursor:pointer}.emoji-btn.active{border-color:var(--pink);background:rgba(255,107,157,.1);transform:scale(1.08)}.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:white;padding:12px 20px;border-radius:14px;font-size:14px;font-weight:800;opacity:0;transition:.3s;z-index:200;white-space:nowrap}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.confetti-piece{position:fixed;width:10px;height:10px;opacity:0;animation:confettiFall 2s ease-in forwards;z-index:999;pointer-events:none}@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+.tx-list{display:flex;flex-direction:column;gap:10px}.tx-item{background:white;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}.tx-icon{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}.tx-icon.saving{background:rgba(78,205,196,.15)}.tx-icon.invest{background:rgba(199,125,255,.15)}.tx-icon.bonus{background:rgba(255,230,109,.35)}.tx-details{flex:1;min-width:0}.tx-source{font-size:14px;font-weight:900}.tx-meta,.tx-note{font-size:11px;color:var(--text-light);margin-top:2px}.tx-note{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}.tx-amount{font-size:18px;font-weight:900}.saving-color{color:var(--mint)}.invest-color{color:var(--purple)}.bonus-color{color:#E6A800}.delete-btn{background:none;border:none;font-size:16px;cursor:pointer;padding:4px;opacity:.45}.delete-btn:hover{opacity:1}.empty-state{text-align:center;padding:36px 20px;color:var(--text-light)}.empty-state .icon{font-size:48px;margin-bottom:12px}
+.achievement-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.achievement{border:2px solid #F0E6FA;background:#FDFAFF;border-radius:16px;padding:12px;text-align:center}.achievement .a-icon{font-size:28px;filter:grayscale(1);opacity:.45}.achievement.done{border-color:rgba(255,107,157,.35);background:rgba(255,107,157,.06)}.achievement.done .a-icon{filter:none;opacity:1}.achievement .a-title{font-size:12px;font-weight:900}.achievement .a-sub{font-size:10px;color:var(--text-light)}
+.admin-only.locked{display:none!important}.admin-bar{display:flex;gap:8px;align-items:center}.admin-bar input{flex:1}.sync-note{background:#fff;border:2px dashed rgba(78,205,196,.45);border-radius:18px;padding:13px 14px;font-size:13px;color:var(--text-light);font-weight:800;margin-bottom:16px}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(61,43,78,.5);backdrop-filter:blur(6px);z-index:100;align-items:flex-end;justify-content:center}.modal-overlay.open{display:flex}.modal{background:white;border-radius:28px 28px 0 0;padding:24px 20px 40px;width:100%;max-width:540px}.modal-handle{width:36px;height:4px;background:#E5D9F2;border-radius:99px;margin:0 auto 20px}.modal-close{float:left;background:none;border:none;font-size:22px;cursor:pointer;color:var(--text-light)}.modal-title{font-size:18px;font-weight:900;margin-bottom:16px}.emoji-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}.emoji-btn{aspect-ratio:1;border-radius:12px;border:2px solid transparent;background:#F7F3FF;font-size:22px;cursor:pointer}.emoji-btn.active{border-color:var(--pink);background:rgba(255,107,157,.1);transform:scale(1.08)}.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:white;padding:12px 20px;border-radius:14px;font-size:14px;font-weight:800;opacity:0;transition:.3s;z-index:200;white-space:nowrap}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}.confetti-piece{position:fixed;width:10px;height:10px;opacity:0;animation:confettiFall 2s ease-in forwards;z-index:999;pointer-events:none}@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
 </style>
 </head>
 <body>
 <div class="toast" id="toast"></div>
 
-<div class="modal-overlay" id="goalModal"><div class="modal"><div class="modal-handle"></div><button class="modal-close" onclick="closeGoalModal()">✕</button><div class="modal-title" id="goalModalTitle">🎯 יעד חדש</div><div class="form-group"><label class="form-label">שם היעד</label><input class="form-input" id="goalName" placeholder="לדוגמה: אופניים, טאבלט..." /></div><div class="form-group"><label class="form-label">סכום יעד (₪)</label><div class="amount-wrap"><span class="amount-symbol">₪</span><input class="form-input" id="goalAmount" type="number" placeholder="800" /></div></div><div class="form-group"><label class="form-label">אמוג'י</label><div class="emoji-grid" id="emojiGrid"></div></div><button class="submit-btn" onclick="saveGoal()">שמירה ✓</button></div></div>
+<div class="modal-overlay" id="goalModal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeGoalModal()">✕</button>
+    <div class="modal-title" id="goalModalTitle">🎯 יעד חדש</div>
+    <div class="form-group"><label class="form-label">שם היעד</label><input class="form-input" id="goalName" placeholder="לדוגמה: אופניים" /></div>
+    <div class="form-group"><label class="form-label">סכום יעד</label><div class="amount-wrap"><span class="amount-symbol">₪</span><input class="form-input" id="goalAmount" type="number" /></div></div>
+    <div class="form-group"><label class="form-label">אמוג'י</label><div class="emoji-grid" id="emojiGrid"></div></div>
+    <button class="submit-btn" onclick="saveGoal()">שמירה ✓</button>
+  </div>
+</div>
 
-<header class="header"><div class="header-top"><div class="app-name">🐷 הקופה של רומי</div><div class="mode-pill" id="modePill">מצב צפייה</div></div><div class="total-big"><div class="total-label">סה״כ רומי חסכה</div><div class="total-amount" id="headerTotal">₪0</div><div class="total-sub" id="headerSub">מתוכם ₪0 חיסכון, ₪0 השקעה</div></div></header>
-<main class="main">
-  <div class="tabs"><button class="tab-btn active" onclick="switchTab('home',this)">🏠 ראשי</button><button class="tab-btn admin-only" onclick="switchTab('add',this)">➕ הפקדה</button><button class="tab-btn" onclick="switchTab('goals',this)">🎯 יעדים</button><button class="tab-btn" onclick="switchTab('history',this)">📋 תנועות</button><button class="tab-btn" onclick="switchTab('settings',this)">⚙️</button></div>
+<div class="header">
+  <div class="header-top">
+    <div class="app-name">🐷 הקופה של רומי</div>
+    <div class="mode-pill" id="modePill">מצב צפייה</div>
+  </div>
+  <div class="total-big">
+    <div class="total-label">סה״כ רומי חסכה</div>
+    <div class="total-amount" id="headerTotal">₪0</div>
+    <div class="total-sub" id="headerSub">מתוכם ₪0 חיסכון, ₪0 השקעה</div>
+  </div>
+</div>
 
-  <div id="viewerNote" class="viewer-note">👀 </div>
+<div class="main">
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('home',this)">🏠 ראשי</button>
+    <button class="tab-btn" onclick="switchTab('goals',this)">🎯 יעדים</button>
+    <button class="tab-btn" onclick="switchTab('history',this)">📋 תנועות</button>
+    <button class="tab-btn" onclick="switchTab('settings',this)">⚙️</button>
+  </div>
 
-  <section class="screen active" id="screen-home">
-    <div class="stats-grid"><div class="stat-card pink"><div class="stat-icon">💰</div><div class="stat-label">סה״כ הפקדות</div><div class="stat-value" id="statDeposits">₪0</div></div><div class="stat-card mint"><div class="stat-icon">🏦</div><div class="stat-label">חיסכון</div><div class="stat-value" id="statSaving">₪0</div></div><div class="stat-card yellow"><div class="stat-icon">⭐</div><div class="stat-label">בונוס/ריבית</div><div class="stat-value" id="statBonus">₪0</div></div><div class="stat-card purple"><div class="stat-icon">📈</div><div class="stat-label">השקעה</div><div class="stat-value" id="statInvest">₪0</div></div></div>
-    <div class="section-title">🎯 היעדים של רומי</div><div class="goal-list" id="homeGoals"></div>
-    <div class="section-title">🏅 הישגים</div><div class="achievement-grid" id="achievementGrid"></div>
-  </section>
+  <div class="screen active" id="screen-home">
+    <div class="sync-note" id="syncStatus">🔄 מתחבר לסנכרון אונליין...</div>
+    <div class="stats-grid">
+      <div class="stat-card pink"><div class="stat-icon">💰</div><div class="stat-label">סה״כ הפקדות</div><div class="stat-value" id="statDeposits">₪0</div></div>
+      <div class="stat-card mint"><div class="stat-icon">🏦</div><div class="stat-label">חיסכון</div><div class="stat-value" id="statSaving">₪0</div></div>
+      <div class="stat-card yellow"><div class="stat-icon">⭐</div><div class="stat-label">בונוס/ריבית</div><div class="stat-value" id="statBonus">₪0</div></div>
+      <div class="stat-card purple"><div class="stat-icon">📈</div><div class="stat-label">השקעה</div><div class="stat-value" id="statInvest">₪0</div></div>
+    </div>
+    <div class="section-title">🎯 היעדים של רומי</div>
+    <div class="goal-list" id="homeGoals"></div>
 
-  <section class="screen" id="screen-add">
-    <div class="section-title">➕ הפקדה חדשה</div><div class="card"><div class="form-group"><label class="form-label">סוג הפקדה</label><div class="type-toggle"><button class="type-btn saving active" id="typeSaving" onclick="setType('saving')">🏦 חיסכון</button><button class="type-btn invest" id="typeInvest" onclick="setType('invest')">📈 השקעה</button></div></div><div class="form-group"><label class="form-label">סכום (₪)</label><div class="amount-wrap"><span class="amount-symbol">₪</span><input class="form-input" id="depositAmount" type="number" min="1" placeholder="0" /></div></div><div class="form-group"><label class="form-label">תאריך</label><input class="form-input" id="depositDate" type="date" /></div><div class="form-group"><label class="form-label">מקור הכסף</label><div class="sources-grid"><button class="source-btn active" id="src-pocket" onclick="setSource('דמי כיס')">🪙 דמי כיס</button><button class="source-btn" id="src-gift" onclick="setSource('מתנה')">🎁 מתנה</button><button class="source-btn" id="src-work" onclick="setSource('עבודה קטנה')">🛠️ עבודה קטנה</button><button class="source-btn" id="src-other" onclick="setSource('אחר')">✨ אחר</button></div></div><div class="form-group"><label class="form-label">הערה</label><textarea class="form-textarea" id="depositNote" placeholder="לדוגמה: מתנה מסבתא"></textarea></div><button class="submit-btn" onclick="addDeposit()">💰 הוספת הפקדה</button></div>
-    <div class="section-title">⭐ בונוס מאבא</div><div class="card"><div class="inline-row"><input class="form-input" id="bonusAmount" type="number" placeholder="סכום הבונוס" min="1" /><input class="form-input" id="bonusNote" placeholder="סיבה" /></div><button class="submit-btn secondary-btn" onclick="addBonus()">⭐ הוסף בונוס</button></div>
-  </section>
+    <div class="section-title admin-only">➕ הפקדה חדשה</div>
+    <div class="card admin-only">
+      <div class="form-group"><label class="form-label">סוג הפקדה</label><div class="type-toggle"><button class="type-btn saving active" id="typeSaving" onclick="setType('saving')">🏦 חיסכון</button><button class="type-btn invest" id="typeInvest" onclick="setType('invest')">📈 השקעה</button></div></div>
+      <div class="form-group"><label class="form-label">סכום</label><div class="amount-wrap"><span class="amount-symbol">₪</span><input class="form-input" id="depositAmount" type="number" min="1" /></div></div>
+      <div class="form-group"><label class="form-label">תאריך</label><input class="form-input" id="depositDate" type="date" /></div>
+      <div class="form-group"><label class="form-label">מקור הכסף</label><div class="sources-grid"><button class="source-btn active" id="src-pocket" onclick="setSource('דמי כיס')">🪙 דמי כיס</button><button class="source-btn" id="src-gift" onclick="setSource('מתנה')">🎁 מתנה</button><button class="source-btn" id="src-work" onclick="setSource('עבודה קטנה')">🛠️ עבודה קטנה</button><button class="source-btn" id="src-other" onclick="setSource('אחר')">✨ אחר</button></div></div>
+      <div class="form-group"><label class="form-label">הערה</label><textarea class="form-textarea" id="depositNote"></textarea></div>
+      <button class="submit-btn" onclick="addDeposit()">💰 הוספת הפקדה</button>
+    </div>
 
-  <section class="screen" id="screen-goals"><div class="section-title">🎯 רשימת יעדים</div><div class="goal-list" id="goalList"></div><button class="submit-btn admin-only" onclick="openGoalModal()">➕ הוספת יעד חדש</button></section>
+    <div class="section-title">🏅 הישגים</div>
+    <div class="achievement-grid" id="achievementGrid"></div>
+  </div>
 
-  <section class="screen" id="screen-history"><div class="section-title">📋 כל התנועות</div><div class="tx-list" id="txList"></div></section>
+  <div class="screen" id="screen-goals">
+    <div class="section-title">🎯 רשימת יעדים</div>
+    <button class="submit-btn admin-only" onclick="openGoalModal()">➕ יעד חדש</button>
+    <div style="height:12px"></div>
+    <div class="goal-list" id="goalList"></div>
+  </div>
 
-  <section class="screen" id="screen-settings"><div class="section-title">⚙️ הגדרות וניהול</div><div class="card"><div id="loginBox"><div class="form-label">כניסת אבא לעדכון</div><div class="admin-bar"><input class="form-input" id="adminPin" type="password" inputmode="numeric" placeholder="קוד ניהול" /><button class="small-btn" onclick="loginAdmin()">כניסה</button></div><div class="goal-small" style="margin-top:8px"></div></div><div id="adminSettings" class="admin-only"><div class="form-group"><label class="form-label">קוד ניהול חדש</label><input class="form-input" id="newPin" type="password" inputmode="numeric" placeholder="השאר ריק אם לא משנים" /></div><button class="submit-btn secondary-btn" onclick="saveNewPin()">🔐 שמירת קוד חדש</button><div class="form-group" style="margin-top:14px"><label class="form-label">ריבית חודשית לחיסכון (%)</label><input class="form-input" id="savingRate" type="number" step="0.1" min="0" /></div><div class="form-group"><label class="form-label">ריבית חודשית להשקעה (%)</label><input class="form-input" id="investRate" type="number" step="0.1" min="0" /></div><button class="submit-btn" onclick="applyMonthlyInterest()">📈 הוסף ריבית חודשית עכשיו</button><button class="submit-btn secondary-btn" onclick="exportData()">⬇️ ייצוא גיבוי</button><button class="submit-btn danger-btn" onclick="resetAll()">🗑️ איפוס מלא</button><button class="submit-btn secondary-btn" onclick="logoutAdmin()">👀 חזרה למצב צפייה</button></div></div></section>
-</main>
+  <div class="screen" id="screen-history">
+    <div class="section-title">📋 כל התנועות</div>
+    <div class="tx-list" id="txList"></div>
+  </div>
 
+  <div class="screen" id="screen-settings">
+    <div class="section-title">🔐 מצב ניהול</div>
+    <div class="card" id="loginBox">
+      <div class="admin-bar">
+        <input class="form-input" id="adminPin" type="password" placeholder="קוד ניהול" />
+        <button class="small-btn" onclick="loginAdmin()">כניסה</button>
+      </div>
+    </div>
+
+    <div class="card admin-only">
+      <button class="submit-btn secondary-btn" onclick="logoutAdmin()">חזרה למצב צפייה</button>
+      <div class="section-title">⭐ בונוס מאבא</div>
+      <div class="inline-row">
+        <input class="form-input" id="bonusAmount" type="number" placeholder="סכום" />
+        <input class="form-input" id="bonusNote" placeholder="סיבה" />
+      </div>
+      <button class="submit-btn" onclick="addBonus()">➕ הוסף בונוס</button>
+
+      <div class="section-title">📈 ריבית חודשית</div>
+      <div class="inline-row">
+        <input class="form-input" id="savingRate" type="number" step="0.1" placeholder="% חיסכון" />
+        <input class="form-input" id="investRate" type="number" step="0.1" placeholder="% השקעה" />
+      </div>
+      <button class="submit-btn secondary-btn" onclick="applyMonthlyInterest()">הוסף ריבית חודשית</button>
+
+      <div class="section-title">🔐 שינוי קוד</div>
+      <input class="form-input" id="newPin" type="password" placeholder="קוד חדש" />
+      <button class="submit-btn secondary-btn" onclick="saveNewPin()">שמירת קוד חדש</button>
+
+      <button class="submit-btn danger-btn" onclick="resetAll()">איפוס כל הקופה</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
 <script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCiekr1KA58gV4LffOcx8m5olarN2uCirU",
+  authDomain: "romy-bank.firebaseapp.com",
+  databaseURL: "https://romy-bank-default-rtdb.firebaseio.com",
+  projectId: "romy-bank",
+  storageBucket: "romy-bank.firebasestorage.app",
+  messagingSenderId: "927174718709",
+  appId: "1:927174718709:web:f4b6b233ede750665081bc",
+  measurementId: "G-WF539TMNX4"
+};
+
+firebase.initializeApp(firebaseConfig);
+const dbRef = firebase.database().ref("romiBank/main");
+
+let state = defaultState();
+let isAdminSession = sessionStorage.getItem("romiAdmin") === "yes";
+let currentType='saving', currentSource='דמי כיס', editingGoalId=null, selectedEmoji='🎯';
+let remoteLoaded=false, savingRemote=false;
 const goalEmojis=['🚲','🛴','📱','💻','🎮','🎨','🏕️','📚','🎁','✈️','🐕','🎤','🌈','🏄','🎭','🦄','🎯','🎪','🎠','🎡','🎢','🧸','🪁','🎸'];
-let currentType='saving', currentSource='דמי כיס', editingGoalId=null, selectedEmoji='🚲';
-function defaultState(){return{admin:false,pin:'04110609',settings:{savingRate:1,investRate:2},transactions:[],goals:[{id:uid(),name:'אופניים',amount:800,emoji:'🚲'},{id:uid(),name:'טאבלט',amount:1200,emoji:'📱'},{id:uid(),name:'יום כיף',amount:300,emoji:'🎡'}]}}
-function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
-function loadState(){let saved=localStorage.getItem('piggybank-romi-v4');if(saved)return JSON.parse(saved);let old=localStorage.getItem('piggybank-v3');let s=defaultState();if(old){try{let o=JSON.parse(old);let pr=(o.profiles&&o.profiles.romi)||null;if(pr){s.transactions=pr.transactions||[];s.settings=pr.settings||s.settings;if(pr.goal)s.goals=[{id:uid(),...pr.goal}]}}catch(e){}}return s}
-let state=loadState();
-function saveState(){localStorage.setItem('piggybank-romi-v4',JSON.stringify(state))}
-function money(n){return '₪'+(Math.round((Number(n)||0)*100)/100).toLocaleString('he-IL')}
-function getStats(){const deposits=state.transactions.filter(t=>!t.isBonus&&!t.isInterest).reduce((s,t)=>s+t.amount,0);const saving=state.transactions.filter(t=>t.type==='saving').reduce((s,t)=>s+t.amount,0);const invest=state.transactions.filter(t=>t.type==='invest').reduce((s,t)=>s+t.amount,0);const bonus=state.transactions.filter(t=>t.isBonus||t.isInterest).reduce((s,t)=>s+t.amount,0);return{deposits,saving,invest,bonus,total:saving+invest}}
-function render(){const st=getStats();document.getElementById('modePill').textContent=state.admin?'מצב ניהול':'מצב צפייה';document.getElementById('viewerNote').style.display=state.admin?'none':'block';document.querySelectorAll('.admin-only').forEach(el=>el.classList.toggle('locked',!state.admin));document.getElementById('loginBox').style.display=state.admin?'none':'block';document.getElementById('headerTotal').textContent=money(st.total);document.getElementById('headerSub').textContent=`מתוכם ${money(st.saving)} חיסכון, ${money(st.invest)} השקעה`;document.getElementById('statDeposits').textContent=money(st.deposits);document.getElementById('statSaving').textContent=money(st.saving);document.getElementById('statBonus').textContent=money(st.bonus);document.getElementById('statInvest').textContent=money(st.invest);document.getElementById('savingRate').value=state.settings.savingRate;document.getElementById('investRate').value=state.settings.investRate;renderGoals();renderTxList();renderAchievements();saveState()}
-function goalHtml(g,compact=false){const st=getStats(),pct=g.amount?Math.min(100,Math.round(st.total/g.amount*100)):0;let e=pct>=100?'🏆':pct>=75?'🔥':pct>=50?'⚡':pct>=25?'🚀':pct>=10?'💪':'🌱';return`<div class="goal-card"><div class="goal-head"><div><div class="goal-small">${pct>=100?'היעד הושלם!':'יעד חיסכון'}</div><div class="goal-name">${g.name}</div></div><div class="goal-emoji">${g.emoji}</div></div><div class="goal-amounts"><span>נחסך: <strong>${money(st.total)}</strong></span><span>יעד: <strong>${money(g.amount)}</strong></span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><div class="progress-pct">${pct}% מהיעד ${e}</div>${state.admin&&!compact?`<div class="goal-actions"><button class="small-btn" onclick="openGoalModal('${g.id}')">✏️ עריכה</button><button class="small-btn danger-small" onclick="deleteGoal('${g.id}')">🗑️ מחיקה</button></div>`:''}</div>`}
+
+function defaultState(){return{pin:"04110609",transactions:[],goals:[{id:uid(),name:"אופניים",amount:800,emoji:"🚲"},{id:uid(),name:"טאבלט",amount:1200,emoji:"📱"}],settings:{savingRate:1,investRate:2}}}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function money(n){return '₪'+Number(n||0).toLocaleString('he-IL',{maximumFractionDigits:2})}
+function getStats(){let deposits=0,saving=0,invest=0,bonus=0;state.transactions.forEach(t=>{const a=Number(t.amount)||0;deposits+=a;if(t.isBonus||t.isInterest)bonus+=a;if(t.type==='invest'&&!t.isBonus&&!t.isInterest)invest+=a;else saving+=a});return{deposits,saving,invest,bonus,total:deposits}}
+function sanitizeRemote(data){const d=data||defaultState();d.transactions=Array.isArray(d.transactions)?d.transactions:[];d.goals=Array.isArray(d.goals)?d.goals:defaultState().goals;d.settings=d.settings||{savingRate:1,investRate:2};d.pin=d.pin||"04110609";return d}
+
+dbRef.on("value", snap=>{
+  const data=snap.val();
+  if(!data){
+    dbRef.set(defaultState());
+    return;
+  }
+  state=sanitizeRemote(data);
+  remoteLoaded=true;
+  document.getElementById('syncStatus').textContent='✅ מחובר — הנתונים מסתנכרנים אונליין';
+  render(false);
+}, err=>{
+  document.getElementById('syncStatus').textContent='⚠️ אין הרשאה לכתוב/לקרוא ב־Firebase. בדוק Rules.';
+  console.error(err);
+});
+
+function saveRemote(){
+  if(!remoteLoaded) return;
+  state.updatedAt=new Date().toISOString();
+  dbRef.set(state).catch(err=>{
+    showToast('⚠️ שגיאת שמירה ב-Firebase');
+    console.error(err);
+  });
+}
+
+function render(shouldSave=true){
+  const st=getStats();
+  document.getElementById('modePill').textContent=isAdminSession?'מצב ניהול':'מצב צפייה';
+  document.querySelectorAll('.admin-only').forEach(x=>x.classList.toggle('locked',!isAdminSession));
+  document.getElementById('loginBox').style.display=isAdminSession?'none':'block';
+  document.getElementById('headerTotal').textContent=money(st.total);
+  document.getElementById('headerSub').textContent=`מתוכם ${money(st.saving)} חיסכון, ${money(st.invest)} השקעה`;
+  document.getElementById('statDeposits').textContent=money(st.deposits);
+  document.getElementById('statSaving').textContent=money(st.saving);
+  document.getElementById('statBonus').textContent=money(st.bonus);
+  document.getElementById('statInvest').textContent=money(st.invest);
+  document.getElementById('savingRate').value=state.settings.savingRate ?? 1;
+  document.getElementById('investRate').value=state.settings.investRate ?? 2;
+  renderGoals();renderTxList();renderAchievements();
+  if(shouldSave && isAdminSession) saveRemote();
+}
+function goalHtml(g,compact=false){const st=getStats(),pct=g.amount?Math.min(100,Math.round(st.total/g.amount*100)):0;let e=pct>=100?'🏆':pct>=75?'🔥':pct>=50?'⚡':pct>=25?'🚀':pct>=10?'💪':'🌱';return`<div class="goal-card"><div class="goal-head"><div><div class="goal-small">${pct>=100?'היעד הושלם!':'יעד חיסכון'}</div><div class="goal-name">${g.name}</div></div><div class="goal-emoji">${g.emoji}</div></div><div class="goal-amounts"><span>נחסך: <strong>${money(st.total)}</strong></span><span>יעד: <strong>${money(g.amount)}</strong></span></div><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div><div class="progress-pct">${pct}% מהיעד ${e}</div>${isAdminSession&&!compact?`<div class="goal-actions"><button class="small-btn" onclick="openGoalModal('${g.id}')">✏️ עריכה</button><button class="small-btn danger-small" onclick="deleteGoal('${g.id}')">🗑️ מחיקה</button></div>`:''}</div>`}
 function renderGoals(){const html=state.goals.map(g=>goalHtml(g,false)).join('')||'<div class="empty-state"><div class="icon">🎯</div><p>עדיין אין יעדים</p></div>';document.getElementById('goalList').innerHTML=html;document.getElementById('homeGoals').innerHTML=state.goals.slice(0,3).map(g=>goalHtml(g,true)).join('')||html}
-function renderAchievements(){const st=getStats();const hasInvest=state.transactions.some(t=>t.type==='invest'&&!t.isBonus);const completed=state.goals.some(g=>st.total>=g.amount);const items=[['🌱','הפקדה ראשונה','להתחיל לחסוך',state.transactions.length>0],['💯','100 ₪ ראשונים','לעבור 100 ₪',st.total>=100],['🚀','משקיעה צעירה','הפקדת השקעה ראשונה',hasInvest],['⭐','בונוס חכם','קיבלת בונוס/ריבית',st.bonus>0],['🏆','הגעתי ליעד','השלמת יעד אחד',completed],['💎','500 ₪','חיסכון רציני',st.total>=500]];document.getElementById('achievementGrid').innerHTML=items.map(a=>`<div class="achievement ${a[3]?'done':''}"><div class="a-icon">${a[0]}</div><div class="a-title">${a[1]}</div><div class="a-sub">${a[2]}</div></div>`).join('')}
-function renderTxList(){const el=document.getElementById('txList'),all=[...state.transactions].reverse();if(!all.length){el.innerHTML='<div class="empty-state"><div class="icon">🐷</div><p>עדיין אין הפקדות</p><p style="margin-top:4px">בואו נתחיל לחסוך!</p></div>';return}el.innerHTML=all.map((t,i)=>{const real=state.transactions.length-1-i;const cls=t.isInterest||t.isBonus?'bonus':t.type;const icon=t.isInterest?'📈':t.isBonus?'⭐':t.type==='saving'?'🏦':'📈';const badge=t.isInterest?'ריבית':t.isBonus?'בונוס':t.type==='saving'?'חיסכון':'השקעה';const color=t.isInterest||t.isBonus?'bonus-color':t.type==='saving'?'saving-color':'invest-color';return`<div class="tx-item"><div class="tx-icon ${cls}">${icon}</div><div class="tx-details"><div class="tx-source">${t.source}</div><div class="tx-meta">${formatDate(t.date)} · ${badge}</div>${t.note?`<div class="tx-note">💬 ${t.note}</div>`:''}</div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px"><div class="tx-amount ${color}">+${money(t.amount)}</div>${state.admin?`<button class="delete-btn" onclick="deleteTransaction(${real})">🗑️</button>`:''}</div></div>`}).join('')}
-function setType(t){currentType=t;document.getElementById('typeSaving').classList.toggle('active',t==='saving');document.getElementById('typeInvest').classList.toggle('active',t==='invest')}function setSource(s){currentSource=s;document.querySelectorAll('.source-btn').forEach(b=>b.classList.remove('active'));const map={'דמי כיס':'src-pocket','מתנה':'src-gift','עבודה קטנה':'src-work','אחר':'src-other'};if(map[s])document.getElementById(map[s]).classList.add('active')}
-function requireAdmin(){if(!state.admin){showToast('🔒 רק אבא יכול לעדכן');return false}return true}
+function renderAchievements(){const st=getStats();const hasInvest=state.transactions.some(t=>t.type==='invest'&&!t.isBonus&&!t.isInterest);const completed=state.goals.some(g=>st.total>=g.amount);const items=[['🌱','הפקדה ראשונה','להתחיל לחסוך',state.transactions.length>0],['💯','100 ₪ ראשונים','לעבור 100 ₪',st.total>=100],['🚀','משקיעה צעירה','הפקדת השקעה ראשונה',hasInvest],['⭐','בונוס חכם','קיבלת בונוס/ריבית',st.bonus>0],['🏆','הגעתי ליעד','השלמת יעד אחד',completed],['💎','500 ₪','חיסכון רציני',st.total>=500]];document.getElementById('achievementGrid').innerHTML=items.map(a=>`<div class="achievement ${a[3]?'done':''}"><div class="a-icon">${a[0]}</div><div class="a-title">${a[1]}</div><div class="a-sub">${a[2]}</div></div>`).join('')}
+function renderTxList(){const el=document.getElementById('txList'),all=[...state.transactions].reverse();if(!all.length){el.innerHTML='<div class="empty-state"><div class="icon">🐷</div><p>עדיין אין הפקדות</p></div>';return}el.innerHTML=all.map((t,i)=>{const real=state.transactions.length-1-i;const cls=t.isInterest||t.isBonus?'bonus':t.type;const icon=t.isInterest?'📈':t.isBonus?'⭐':t.type==='saving'?'🏦':'📈';const badge=t.isInterest?'ריבית':t.isBonus?'בונוס':t.type==='saving'?'חיסכון':'השקעה';const color=t.isInterest||t.isBonus?'bonus-color':t.type==='saving'?'saving-color':'invest-color';return`<div class="tx-item"><div class="tx-icon ${cls}">${icon}</div><div class="tx-details"><div class="tx-source">${t.source}</div><div class="tx-meta">${formatDate(t.date)} · ${badge}</div>${t.note?`<div class="tx-note">💬 ${t.note}</div>`:''}</div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:2px"><div class="tx-amount ${color}">+${money(t.amount)}</div>${isAdminSession?`<button class="delete-btn" onclick="deleteTransaction(${real})">🗑️</button>`:''}</div></div>`}).join('')}
+function setType(t){currentType=t;document.getElementById('typeSaving').classList.toggle('active',t==='saving');document.getElementById('typeInvest').classList.toggle('active',t==='invest')}
+function setSource(s){currentSource=s;document.querySelectorAll('.source-btn').forEach(b=>b.classList.remove('active'));const map={'דמי כיס':'src-pocket','מתנה':'src-gift','עבודה קטנה':'src-work','אחר':'src-other'};if(map[s])document.getElementById(map[s]).classList.add('active')}
+function requireAdmin(){if(!isAdminSession){showToast('🔒 רק אבא יכול לעדכן');return false}return true}
 function addDeposit(){if(!requireAdmin())return;const amount=parseFloat(document.getElementById('depositAmount').value),date=document.getElementById('depositDate').value||new Date().toISOString().slice(0,10),note=document.getElementById('depositNote').value.trim();if(!amount||amount<=0)return showToast('⚠️ יש להזין סכום תקין');state.transactions.push({amount,date,type:currentType,source:currentSource,note});document.getElementById('depositAmount').value='';document.getElementById('depositNote').value='';render();confetti();showToast('🎉 ההפקדה נוספה!');switchTab('home',document.querySelectorAll('.tab-btn')[0])}
 function addBonus(){if(!requireAdmin())return;const amount=parseFloat(document.getElementById('bonusAmount').value),note=document.getElementById('bonusNote').value.trim();if(!amount||amount<=0)return showToast('⚠️ יש להזין סכום');state.transactions.push({amount,date:new Date().toISOString().slice(0,10),type:'saving',source:'בונוס מאבא',note,isBonus:true});document.getElementById('bonusAmount').value='';document.getElementById('bonusNote').value='';render();confetti();showToast('⭐ הבונוס נוסף!')}
 function applyMonthlyInterest(){if(!requireAdmin())return;state.settings.savingRate=parseFloat(document.getElementById('savingRate').value)||0;state.settings.investRate=parseFloat(document.getElementById('investRate').value)||0;const st=getStats();const total=+((st.saving*state.settings.savingRate/100)+(st.invest*state.settings.investRate/100)).toFixed(2);if(total<=0)return showToast('⚠️ אין ריבית להוספה');state.transactions.push({amount:total,date:new Date().toISOString().slice(0,10),type:'saving',source:'ריבית חודשית',note:`חיסכון ${state.settings.savingRate}% + השקעה ${state.settings.investRate}%`,isInterest:true});render();confetti();showToast('📈 הריבית נוספה!')}
 function deleteTransaction(idx){if(!requireAdmin())return;state.transactions.splice(idx,1);render();showToast('🗑️ התנועה נמחקה')}
 function switchTab(name,btn){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById('screen-'+name).classList.add('active');btn.classList.add('active')}
-function openGoalModal(id=null){if(!requireAdmin())return;editingGoalId=id;const g=id?state.goals.find(x=>x.id===id):{name:'',amount:'',emoji:'🎯'};document.getElementById('goalModalTitle').textContent=id?'🎯 עריכת יעד':'🎯 יעד חדש';document.getElementById('goalName').value=g.name;document.getElementById('goalAmount').value=g.amount;selectedEmoji=g.emoji;document.getElementById('emojiGrid').innerHTML=goalEmojis.map(e=>`<button class="emoji-btn ${e===selectedEmoji?'active':''}" onclick="selectEmoji('${e}',this)">${e}</button>`).join('');document.getElementById('goalModal').classList.add('open')}function closeGoalModal(){document.getElementById('goalModal').classList.remove('open')}function selectEmoji(e,btn){selectedEmoji=e;document.querySelectorAll('.emoji-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}function saveGoal(){if(!requireAdmin())return;const name=document.getElementById('goalName').value.trim(),amount=parseFloat(document.getElementById('goalAmount').value);if(!name)return showToast('⚠️ יש לרשום שם יעד');if(!amount||amount<=0)return showToast('⚠️ יש להזין סכום');if(editingGoalId){let g=state.goals.find(x=>x.id===editingGoalId);Object.assign(g,{name,amount,emoji:selectedEmoji})}else state.goals.push({id:uid(),name,amount,emoji:selectedEmoji});closeGoalModal();render();showToast('🎯 היעד נשמר!')}
+function openGoalModal(id=null){if(!requireAdmin())return;editingGoalId=id;const g=id?state.goals.find(x=>x.id===id):{name:'',amount:'',emoji:'🎯'};document.getElementById('goalModalTitle').textContent=id?'🎯 עריכת יעד':'🎯 יעד חדש';document.getElementById('goalName').value=g.name;document.getElementById('goalAmount').value=g.amount;selectedEmoji=g.emoji;document.getElementById('emojiGrid').innerHTML=goalEmojis.map(e=>`<button class="emoji-btn ${e===selectedEmoji?'active':''}" onclick="selectEmoji('${e}',this)">${e}</button>`).join('');document.getElementById('goalModal').classList.add('open')}
+function closeGoalModal(){document.getElementById('goalModal').classList.remove('open')}
+function selectEmoji(e,btn){selectedEmoji=e;document.querySelectorAll('.emoji-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function saveGoal(){if(!requireAdmin())return;const name=document.getElementById('goalName').value.trim(),amount=parseFloat(document.getElementById('goalAmount').value);if(!name)return showToast('⚠️ יש לרשום שם יעד');if(!amount||amount<=0)return showToast('⚠️ יש להזין סכום');if(editingGoalId){let g=state.goals.find(x=>x.id===editingGoalId);Object.assign(g,{name,amount,emoji:selectedEmoji})}else state.goals.push({id:uid(),name,amount,emoji:selectedEmoji});closeGoalModal();render();showToast('🎯 היעד נשמר!')}
 function deleteGoal(id){if(!requireAdmin())return;if(confirm('למחוק את היעד?')){state.goals=state.goals.filter(g=>g.id!==id);render();showToast('היעד נמחק')}}
-function loginAdmin(){const pin=document.getElementById('adminPin').value;if(pin===state.pin){state.admin=true;document.getElementById('adminPin').value='';render();showToast('🔓 מצב ניהול פעיל')}else showToast('קוד שגוי')}
-function logoutAdmin(){state.admin=false;render();showToast('👀 חזרת למצב צפייה')}
+function loginAdmin(){const pin=document.getElementById('adminPin').value;if(pin===state.pin){isAdminSession=true;sessionStorage.setItem("romiAdmin","yes");document.getElementById('adminPin').value='';render(false);showToast('🔓 מצב ניהול פעיל')}else showToast('קוד שגוי')}
+function logoutAdmin(){isAdminSession=false;sessionStorage.removeItem("romiAdmin");render(false);showToast('👀 חזרת למצב צפייה')}
 function saveNewPin(){if(!requireAdmin())return;const p=document.getElementById('newPin').value.trim();if(!p)return showToast('לא הוזן קוד חדש');state.pin=p;document.getElementById('newPin').value='';render();showToast('🔐 הקוד נשמר')}
-function resetAll(){if(!requireAdmin())return;if(confirm('לאפס את כל הקופה של רומי?')){state=defaultState();state.admin=true;render();showToast('הקופה אופסה')}}function exportData(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='romi-piggy-bank-backup.json';a.click();URL.revokeObjectURL(a.href)}function formatDate(d){if(!d)return'';const[x,y,z]=d.split('-');return`${z}/${y}/${x}`}function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}function confetti(){const colors=['#FF6B9D','#C77DFF','#4ECDC4','#FFE66D','#FF8C42'];for(let i=0;i<18;i++){const el=document.createElement('div');el.className='confetti-piece';el.style.cssText=`left:${Math.random()*100}vw;top:-10px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>.5?'50%':'2px'};animation-delay:${Math.random()*.5}s;animation-duration:${1.5+Math.random()}s;width:${6+Math.random()*8}px;height:${6+Math.random()*8}px`;document.body.appendChild(el);setTimeout(()=>el.remove(),2500)}}
-document.getElementById('depositDate').value=new Date().toISOString().slice(0,10);render();
+function resetAll(){if(!requireAdmin())return;if(confirm('לאפס את כל הקופה של רומי?')){state=defaultState();render();showToast('הקופה אופסה')}}
+function formatDate(d){if(!d)return'';const[x,y,z]=d.split('-');return`${z}/${y}/${x}`}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function confetti(){const colors=['#FF6B9D','#C77DFF','#4ECDC4','#FFE66D','#FF8C42'];for(let i=0;i<18;i++){const el=document.createElement('div');el.className='confetti-piece';el.style.cssText=`left:${Math.random()*100}vw;top:-10px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>.5?'50%':'2px'};animation-delay:${Math.random()*.5}s;animation-duration:${1.5+Math.random()}s;width:${6+Math.random()*8}px;height:${6+Math.random()*8}px`;document.body.appendChild(el);setTimeout(()=>el.remove(),2500)}}
+document.getElementById('depositDate').value=new Date().toISOString().slice(0,10);
+render(false);
 </script>
 </body>
 </html>
