@@ -154,7 +154,41 @@ const goalEmojis=['🚲','🛴','📱','💻','🎮','🎨','🏕️','📚','�
 function defaultState(){return{pin:"04110609",transactions:[],goals:[{id:uid(),name:"אופניים",amount:800,emoji:"🚲"},{id:uid(),name:"טאבלט",amount:1200,emoji:"📱"}],settings:{savingRate:1,investRate:2}}}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function money(n){return '₪'+Number(n||0).toLocaleString('he-IL',{maximumFractionDigits:2})}
-function getStats(){let deposits=0,saving=0,invest=0,bonus=0;state.transactions.forEach(t=>{const a=Number(t.amount)||0;deposits+=a;if(t.isBonus||t.isInterest)bonus+=a;if(t.type==='invest'&&!t.isBonus&&!t.isInterest)invest+=a;else saving+=a});return{deposits,saving,invest,bonus,total:deposits}}
+function getStats(){
+  let deposits = 0;
+  let saving = 0;
+  let invest = 0;
+  let bonus = 0;
+
+  state.transactions.forEach(t => {
+    const a = Number(t.amount) || 0;
+
+    deposits += a;
+
+    // השקעות
+    if(t.type === 'invest'){
+      invest += a;
+    }
+
+    // חיסכון רגיל
+    if(t.type === 'saving' && !t.isBonus && !t.isInterest){
+      saving += a;
+    }
+
+    // בונוסים וריבית
+    if(t.isBonus || t.isInterest){
+      bonus += a;
+    }
+  });
+
+  return {
+    deposits,
+    saving,
+    invest,
+    bonus,
+    total: deposits
+  };
+}
 function sanitizeRemote(data){const d=data||defaultState();d.transactions=Array.isArray(d.transactions)?d.transactions:[];d.goals=Array.isArray(d.goals)?d.goals:defaultState().goals;d.settings=d.settings||{savingRate:1,investRate:2};d.pin=d.pin||"04110609";return d}
 
 dbRef.on("value", snap=>{
